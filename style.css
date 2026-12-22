@@ -1,0 +1,168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #eaf4ff;
+  min-height: 100vh;
+  padding: 30px 20px;
+}
+
+.main {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 25px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.header-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  margin-bottom: 25px;
+}
+
+.wallet-img img,
+.bar-image img,
+.remaining-balance img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.header-msg {
+  flex: 1;
+}
+
+.header-msg h1 {
+  font-size: 24px;
+  color: #1e293b;
+  margin-bottom: 5px;
+}
+
+.header-msg p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.income-expense {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.total-income,
+.total-expenses,
+.remaining-balance {
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.total-income {
+  background-color: #e8f8ef;
+}
+
+.total-expenses {
+  background-color: #fff0f0;
+}
+
+.remaining-balance {
+  background-color: #eaf2ff;
+}
+
+.rupee-sign {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.total-income .rupee-sign,
+.total-income .amount {
+  color: #16a34a;
+}
+
+.total-expenses .rupee-sign,
+.total-expenses .amount {
+  color: #dc2626;
+}
+
+.remaining-balance .amount {
+  color: #2563eb;
+}
+
+.income-expense article p {
+  margin-bottom: 8px;
+}
+
+.amount {
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.add-expense {
+  margin-top: 25px;
+}
+
+.add-expense h2 {
+  color: #1e293b;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+#expense-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+#expense-form div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#expense-form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+#expense-form input,
+#expense-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+#expense-form input:focus,
+#expense-form select:focus {
+  border-color: #2563eb;
+}
+
+/* Add Transaction Button */
+#expenseBtn {
+  grid-column: 1 / -1;
+  padding: 13px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#expenseBtn:hover {
+  background-color: #1d4ed8;
+}
