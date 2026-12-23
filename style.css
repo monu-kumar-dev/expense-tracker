@@ -29,10 +29,15 @@ body {
 }
 
 .wallet-img img,
-.bar-image img,
-.remaining-balance img {
+.bar-image img {
   width: 45px;
   height: 45px;
+  object-fit: contain;
+}
+
+.remaining-balance img {
+  width: 30px;
+  height: 30px;
   object-fit: contain;
 }
 
@@ -150,7 +155,6 @@ body {
   border-color: #2563eb;
 }
 
-/* Add Transaction Button */
 #expenseBtn {
   grid-column: 1 / -1;
   padding: 13px;
