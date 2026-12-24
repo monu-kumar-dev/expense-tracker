@@ -170,3 +170,32 @@ body {
 #expenseBtn:hover {
   background-color: #1d4ed8;
 }
+
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px;
+  background-color: #f1f5f9;
+  border-radius: 10px;
+}
+
+.transaction-item p {
+  margin: 0;
+}
+
+.transaction-item button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #ef4444;
+  color: white;
+  cursor: pointer;
+}
