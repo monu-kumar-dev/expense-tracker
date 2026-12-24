@@ -15,28 +15,8 @@ const remainingBalance = document.querySelector(".remaining-balance .amount");
 const transactionList = document.querySelector(".transaction-list");
 
 let transactions = [];
-
-expenseForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const descriptionMsg = descriptionInput.value;
-  const transactionTypeValue = transactionType.value;
-  const categoryValue = categoryInput.value;
-  const amountValue = Number(amountInput.value);
-  const date = dateInput.value;
-
-  const transaction = {
-    amount: amountValue,
-    transaction: transactionTypeValue,
-    category: categoryValue,
-    description: descriptionMsg,
-    date: date,
-  };
-
-  transactions.push(transaction);
-
-  displayTransactions();
-});
+let income = 0;
+let expenses = 0;
 
 const displayTransactions = () => {
   transactionList.innerHTML = "";
@@ -73,3 +53,44 @@ const displayTransactions = () => {
     transactionList.append(transactionItem);
   });
 };
+
+const allTransaction = (transaction) => {
+  if (transaction.transaction === "income") {
+    income += transaction.amount;
+    totalIncome.innerText = income;
+  } else {
+    expenses += transaction.amount;
+    totalExpenses.innerText = expenses;
+  }
+};
+
+const remainBalance = () => {
+  const remainBalance = income - expenses;
+  remainingBalance.innerText = remainBalance;
+};
+
+const handleExpenseSubmit = (event) => {
+  event.preventDefault();
+
+  const descriptionMsg = descriptionInput.value;
+  const transactionTypeValue = transactionType.value;
+  const categoryValue = categoryInput.value;
+  const amountValue = Number(amountInput.value);
+  const date = dateInput.value;
+
+  const transaction = {
+    amount: amountValue,
+    transaction: transactionTypeValue,
+    category: categoryValue,
+    description: descriptionMsg,
+    date: date,
+  };
+
+  transactions.push(transaction);
+
+  displayTransactions();
+  allTransaction(transaction);
+  remainBalance();
+};
+
+expenseForm.addEventListener("submit", handleExpenseSubmit);
