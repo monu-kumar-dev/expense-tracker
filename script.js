@@ -71,6 +71,14 @@ const remainBalance = () => {
   remainingBalance.innerText = remainBalance;
 };
 
+const formReset = () => {
+  descriptionInput.value = "";
+  transactionType.value = "";
+  categoryInput.value = "";
+  amountInput.value = "";
+  dateInput.value = "";
+};
+
 const handleExpenseSubmit = (event) => {
   event.preventDefault();
 
@@ -93,6 +101,7 @@ const handleExpenseSubmit = (event) => {
   displayTransactions();
   allTransaction(transaction);
   remainBalance();
+  formReset();
 };
 
 expenseForm.addEventListener("submit", handleExpenseSubmit);
