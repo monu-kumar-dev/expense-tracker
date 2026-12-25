@@ -71,12 +71,16 @@ const remainBalance = () => {
   remainingBalance.innerText = remainBalance;
 };
 
+// const formReset = () => {
+//   descriptionInput.value = "";
+//   transactionType.value = "";
+//   categoryInput.value = "";
+//   amountInput.value = "";
+//   dateInput.value = "";
+// };
+
 const formReset = () => {
-  descriptionInput.value = "";
-  transactionType.value = "";
-  categoryInput.value = "";
-  amountInput.value = "";
-  dateInput.value = "";
+  expenseForm.reset();
 };
 
 const handleExpenseSubmit = (event) => {
