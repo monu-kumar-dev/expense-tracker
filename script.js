@@ -40,7 +40,9 @@ const displayTransactions = () => {
 
     // Date
     const date = document.createElement("p");
-    date.innerText = transaction.date;
+    // date.innerText = transaction.date;
+    const [year, month, day] = transaction.date.split("-");
+    date.innerText = `${day}-${month}-${year.slice(-2)}`;
 
     // Delete button
     const deleteBtn = document.createElement("button");
