@@ -15,8 +15,8 @@ const remainingBalance = document.querySelector(".remaining-balance .amount");
 const transactionList = document.querySelector(".transaction-list");
 
 let transactions = [];
-let income = 0;
-let expenses = 0;
+// let income = 0;
+// let expenses = 0;
 
 const displayTransactions = () => {
   transactionList.innerHTML = "";
@@ -48,9 +48,11 @@ const displayTransactions = () => {
     const deleteBtn = document.createElement("button");
     deleteBtn.innerText = "Delete";
 
-    deleteBtn.addEventListener("click", () => {
+    const handleDelete = () => {
       deleteTransaction(transaction.id);
-    });
+    };
+
+    deleteBtn.addEventListener("click", handleDelete);
 
     // Append all elements inside parent div
     transactionItem.append(description, category, amount, date, deleteBtn);
@@ -66,22 +68,47 @@ const deleteTransaction = (id) => {
   });
 
   displayTransactions();
+  allTransaction();
 };
 
-const allTransaction = (transaction) => {
-  if (transaction.transaction === "income") {
-    income += transaction.amount;
-    totalIncome.innerText = income;
-  } else {
-    expenses += transaction.amount;
-    totalExpenses.innerText = expenses;
-  }
+// const allTransaction = (transaction) => {
+//   if (transaction.transaction === "income") {
+//     income += transaction.amount;
+//     totalIncome.innerText = income;
+//   } else {
+//     expenses += transaction.amount;
+//     totalExpenses.innerText = expenses;
+//   }
+// };
+
+const allTransaction = () => {
+  const income = transactions.filter((transaction) => {
+    return transaction.transaction === "income";
+  });
+
+  const expense = transactions.filter((transaction) => {
+    return transaction.transaction === "expense";
+  });
+
+  const totalIncomeAmount = income.reduce((acc, value) => {
+    return acc + value.amount;
+  }, 0);
+
+  const totalExpenseAmount = expense.reduce((acc, value) => {
+    return acc + value.amount;
+  }, 0);
+
+  totalIncome.innerText = totalIncomeAmount;
+  totalExpenses.innerText = totalExpenseAmount;
+
+  const balance = totalIncomeAmount - totalExpenseAmount;
+  remainingBalance.innerText = balance;
 };
 
-const remainBalance = () => {
-  const remainBalance = income - expenses;
-  remainingBalance.innerText = remainBalance;
-};
+// const remainBalance = () => {
+//   const remainBalance = income - expenses;
+//   remainingBalance.innerText = remainBalance;
+// };
 
 // const formReset = () => {
 //   descriptionInput.value = "";
@@ -116,8 +143,9 @@ const handleExpenseSubmit = (event) => {
   transactions.push(transaction);
 
   displayTransactions();
-  allTransaction(transaction);
-  remainBalance();
+  // allTransaction(transaction);
+  allTransaction();
+  // remainBalance();
   formReset();
 };
 
