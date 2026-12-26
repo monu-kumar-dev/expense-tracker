@@ -48,12 +48,24 @@ const displayTransactions = () => {
     const deleteBtn = document.createElement("button");
     deleteBtn.innerText = "Delete";
 
+    deleteBtn.addEventListener("click", () => {
+      deleteTransaction(transaction.id);
+    });
+
     // Append all elements inside parent div
     transactionItem.append(description, category, amount, date, deleteBtn);
 
     // Append parent div inside transaction list
     transactionList.append(transactionItem);
   });
+};
+
+const deleteTransaction = (id) => {
+  transactions = transactions.filter((transaction) => {
+    return transaction.id !== id;
+  });
+
+  displayTransactions();
 };
 
 const allTransaction = (transaction) => {
@@ -93,6 +105,7 @@ const handleExpenseSubmit = (event) => {
   const date = dateInput.value;
 
   const transaction = {
+    id: Date.now(),
     amount: amountValue,
     transaction: transactionTypeValue,
     category: categoryValue,
