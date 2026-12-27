@@ -191,6 +191,28 @@ body {
   margin: 0;
 }
 
+.transaction-item p {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+}
+
+.transaction-item .income-amount {
+  color: #16a34a;
+  font-weight: bold;
+  background-color: #dcfce7;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.transaction-item .expense-amount {
+  color: #dc2626;
+  font-weight: bold;
+  background-color: #fee2e2;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
 .transaction-item button {
   padding: 8px 12px;
   border: none;

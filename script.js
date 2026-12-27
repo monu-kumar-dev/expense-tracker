@@ -34,6 +34,12 @@ const displayTransactions = () => {
     const amount = document.createElement("p");
     amount.innerText = `₹${transaction.amount}`;
 
+    if (transaction.transaction === "income") {
+      amount.classList.add("income-amount");
+    } else {
+      amount.classList.add("expense-amount");
+    }
+
     // Date
     const date = document.createElement("p");
     // date.innerText = transaction.date;
