@@ -6,8 +6,6 @@ const categoryInput = document.querySelector("#categories-select");
 const amountInput = document.querySelector("#amount");
 const dateInput = document.querySelector("#date");
 
-const expenseBtn = document.querySelector("#expenseBtn");
-
 const totalIncome = document.querySelector(".total-income .amount");
 const totalExpenses = document.querySelector(".total-expenses .amount");
 const remainingBalance = document.querySelector(".remaining-balance .amount");
@@ -60,13 +58,17 @@ const displayTransactions = () => {
   });
 };
 
+const updateUI = () => {
+  displayTransactions();
+  allTransaction();
+};
+
 const deleteTransaction = (id) => {
   transactions = transactions.filter((transaction) => {
     return transaction.id !== id;
   });
 
-  displayTransactions();
-  allTransaction();
+  updateUI();
 };
 
 const allTransaction = () => {
@@ -100,7 +102,7 @@ const formReset = () => {
 const handleExpenseSubmit = (event) => {
   event.preventDefault();
 
-  const descriptionMsg = descriptionInput.value;
+  const descriptionValue = descriptionInput.value.trim();
   const transactionTypeValue = transactionType.value;
   const categoryValue = categoryInput.value;
   const amountValue = Number(amountInput.value);
@@ -111,14 +113,13 @@ const handleExpenseSubmit = (event) => {
     amount: amountValue,
     transaction: transactionTypeValue,
     category: categoryValue,
-    description: descriptionMsg,
+    description: descriptionValue,
     date: date,
   };
 
   transactions.push(transaction);
 
-  displayTransactions();
-  allTransaction();
+  updateUI();
   formReset();
 };
 
